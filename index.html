@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Weather Dashboard</h1>
+        <nav>
+            <button id="current-tab" class="tab-btn active">Current Weather</button>
+            <button id="forecast-tab" class="tab-btn">Historical Weather</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Current Weather Section -->
+        <section id="current-weather" class="tab-content active">
+            <div class="city-selector">
+                <button class="city-btn active" data-city="new-york">New York</button>
+                <button class="city-btn" data-city="london">London</button>
+                <button class="city-btn" data-city="tokyo">Tokyo</button>
+            </div>
+
+            <div id="current-loading" class="loading">Loading weather data...</div>
+            <div id="current-error" class="error hidden">Failed to load weather data. Please try again.</div>
+
+            <div id="current-data" class="weather-card">
+                <div class="weather-main">
+                    <h2 id="current-city">New York</h2>
+                    <div class="weather-info">
+                        <div class="temperature">
+                            <span id="current-temp">--</span>°C
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-condition">
+                                <span id="current-condition">Loading...</span>
+                            </div>
+                            <div class="weather-stats">
+                                <div class="stat">
+                                    <span class="label">Feels like:</span>
+                                    <span id="feels-like">--</span>°C
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Humidity:</span>
+                                    <span id="humidity">--</span>%
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Wind Speed:</span>
+                                    <span id="wind-speed">--</span> km/h
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Weather Section -->
+        <section id="forecast-weather" class="tab-content">
+            <div class="city-selector">
+                <button class="city-btn-forecast active" data-city="new-york">New York</button>
+                <button class="city-btn-forecast" data-city="london">London</button>
+                <button class="city-btn-forecast" data-city="tokyo">Tokyo</button>
+            </div>
+
+            <div id="forecast-loading" class="loading">Loading historical weather data...</div>
+            <div id="forecast-error" class="error hidden">Failed to load historical weather data. Please try again.</div>
+
+            <div id="forecast-data">
+                <h2 id="forecast-city">New York - Historical Weather</h2>
+                <div id="forecast-container" class="forecast-container">
+                    <!-- Historical weather cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Weather data provided by <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
